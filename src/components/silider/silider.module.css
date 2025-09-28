@@ -1,0 +1,76 @@
+.siliderimg {
+    width: 100%;
+    max-width: 900px;
+    margin: 20px auto;
+    height: auto;
+}
+
+.silider {
+    position: relative;
+    width: 100%;
+    height: 430px; /* qat’iy balandlik */
+    border-radius: 10px;
+    background: #000; /* yuklanmagan paytda qora fon */
+    /* overflow: hidden; ❌ olib tashlandi, tugmalar kesilmasin */
+}
+
+.sliderImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* rasm balandligi o‘zgarmaydi */
+    border-radius: 10px;
+    transition: all 0.5s ease;
+}
+
+/* Tugmalar */
+.arrowLeft,
+.arrowRight {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    color: rgb(69, 124, 102);
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    padding: 12px;
+    border-radius: 50%;
+    transition: background 0.3s, transform 0.2s;
+    z-index: 10;
+    font-size: 70px;
+}
+
+/* Hover effekti */
+.arrowLeft:hover,
+.arrowRight:hover {
+    background: none;
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* Tugmalarni tashqariga chiqarish */
+.arrowLeft {
+    left: -100px;
+}
+.arrowRight {
+    right: -100px;
+}
+
+/* Mobil uchun ichkarida qoldiramiz */
+@media (max-width: 768px) {
+    .silider {
+        height: 250px;
+    }
+
+    .arrowLeft {
+        left: 10px; /* mobil uchun ichkarida */
+    }
+    .arrowRight {
+        right: 10px;
+    }
+
+    .arrowLeft,
+    .arrowRight {
+        font-size: 22px;
+        padding: 8px;
+    }
+}
